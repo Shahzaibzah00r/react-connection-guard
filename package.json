@@ -1,5 +1,5 @@
 {
-  "name": "@shahzaibzah00r/react-netpulse",
+  "name": "react-connection-guard",
   "version": "1.0.4",
   "description": "Reliable real internet connectivity detection for React — goes beyond navigator.onLine with live HTTP probing, exponential backoff, connection quality reporting, and an offline action queue.",
   "keywords": [
@@ -15,13 +15,13 @@
   ],
   "author": " Shahzaib <shahzaibzahoor7@gmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/Shahzaibzah00r/react-netpulse#readme",
+  "homepage": "https://github.com/Shahzaibzah00r/react-connection-guard#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shahzaibzah00r/react-netpulse.git"
+    "url": "git+https://github.com/Shahzaibzah00r/react-connection-guard.git"
   },
   "bugs": {
-    "url": "https://github.com/Shahzaibzah00r/react-netpulse/issues"
+    "url": "https://github.com/Shahzaibzah00r/react-connection-guard/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

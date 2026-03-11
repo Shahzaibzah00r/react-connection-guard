@@ -1,10 +1,10 @@
-# @shahzaibzah00r/react-netpulse
+# react-connection-guard
 
 Real internet connectivity detection for React. Goes beyond `navigator.onLine`.
 
-[![npm version](https://img.shields.io/npm/v/@shahzaibzah00r/react-netpulse)](https://www.npmjs.com/package/@shahzaibzah00r/react-netpulse)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/@shahzaibzah00r/react-netpulse)](https://bundlephobia.com/package/@shahzaibzah00r/react-netpulse)
-[![license](https://img.shields.io/npm/l/@shahzaibzah00r/react-netpulse)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/react-connection-guard)](https://www.npmjs.com/package/react-connection-guard)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-connection-guard)](https://bundlephobia.com/package/react-connection-guard)
+[![license](https://img.shields.io/npm/l/react-connection-guard)](LICENSE)
 
 ---
 
@@ -42,11 +42,11 @@ Real internet connectivity detection for React. Goes beyond `navigator.onLine`.
 ## Install
 
 ```bash
-npm install @shahzaibzah00r/react-netpulse
+npm install react-connection-guard
 # or
-yarn add @shahzaibzah00r/react-netpulse
+yarn add react-connection-guard
 # or
-pnpm add @shahzaibzah00r/react-netpulse
+pnpm add react-connection-guard
 ```
 
 **Peer dependencies:** React ≥ 17 and react-dom ≥ 17 (already installed in any React project).
@@ -59,7 +59,7 @@ pnpm add @shahzaibzah00r/react-netpulse
 
 ```tsx
 // _app.tsx / layout.tsx
-import { NetworkBanner } from '@shahzaibzah00r/react-netpulse';
+import { NetworkBanner } from 'react-connection-guard';
 
 export default function Layout({ children }) {
   return (
@@ -74,7 +74,7 @@ export default function Layout({ children }) {
 ### Custom UI with the hook
 
 ```tsx
-import { useNetworkStatus } from '@shahzaibzah00r/react-netpulse';
+import { useNetworkStatus } from 'react-connection-guard';
 
 function ConnectionIndicator() {
   const { isOnline, isChecking, quality, retry } = useNetworkStatus();
@@ -104,7 +104,7 @@ const handleSave = () => {
 ### Callbacks
 
 ```tsx
-import { useNetworkStatus } from '@shahzaibzah00r/react-netpulse';
+import { useNetworkStatus } from 'react-connection-guard';
 
 useNetworkStatus({
   onOffline: () => toast.error('Connection lost — your changes are saved locally.'),
@@ -181,7 +181,7 @@ The `<NetworkBanner>` is pre-marked with `'use client'`. Add it directly to your
 
 ```tsx
 // app/layout.tsx
-import { NetworkBanner } from '@shahzaibzah00r/react-netpulse';
+import { NetworkBanner } from 'react-connection-guard';
 
 export default function RootLayout({ children }) {
   return (
@@ -204,7 +204,7 @@ Use `next/dynamic` with `ssr: false` to prevent server-side rendering of the ban
 import dynamic from 'next/dynamic';
 
 const NetworkBanner = dynamic(
-  () => import('@shahzaibzah00r/react-netpulse').then((m) => m.NetworkBanner),
+  () => import('react-connection-guard').then((m) => m.NetworkBanner),
   { ssr: false }
 );
 
@@ -222,7 +222,7 @@ If you use only `useNetworkStatus` in a custom client component, wrap it in a cl
 
 ```tsx
 'use client';
-import { useNetworkStatus } from '@shahzaibzah00r/react-netpulse';
+import { useNetworkStatus } from 'react-connection-guard';
 ```
 
 ---
