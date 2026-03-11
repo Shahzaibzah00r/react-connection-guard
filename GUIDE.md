@@ -1,4 +1,4 @@
-# Building & Publishing react-netpulse
+# Building & Publishing react-connection-guard
 
 ### A Complete Course Guide
 
@@ -73,7 +73,7 @@ npm --version   # >= 9.0.0
 ### Install Dev Dependencies
 
 ```bash
-cd react-netpulse
+cd react-connection-guard
 npm install
 ```
 
@@ -116,7 +116,7 @@ npm run dev
 ## 3. Architecture Overview
 
 ```
-react-netpulse/
+react-connection-guard/
 ├── src/
 │   ├── core/                   ← ZERO dependencies. Pure logic.
 │   │   ├── types.ts            ← All TypeScript interfaces & types
@@ -396,7 +396,7 @@ This renders the banner as a direct child of `<body>` in the DOM, regardless of 
 We need two CSS animations. We don't want to require the user to import a CSS file (that breaks in many bundler setups). So we inject a single `<style>` tag on first mount:
 
 ```ts
-const STYLE_ID = 'react-netpulse-styles';
+const STYLE_ID = 'react-connection-guard-styles';
 
 function injectStyles(): void {
   if (document.getElementById(STYLE_ID)) return; // already injected
@@ -456,14 +456,14 @@ npm login
 Check if the name is available:
 
 ```bash
-npm search react-netpulse
-# or just try: https://www.npmjs.com/package/react-netpulse
+npm search react-connection-guard
+# or just try: https://www.npmjs.com/package/react-connection-guard
 ```
 
-If `react-netpulse` is taken, use a scoped name:
+If `react-connection-guard` is taken, use a scoped name:
 
 ```json
-{ "name": "@yourusername/react-netpulse" }
+{ "name": "@yourusername/react-connection-guard" }
 ```
 
 Update `package.json` accordingly.
@@ -472,13 +472,13 @@ Update `package.json` accordingly.
 
 ```json
 {
-  "name": "react-netpulse",
+  "name": "react-connection-guard",
   "version": "1.0.0",
   "author": "Your Real Name <your@email.com>",
-  "homepage": "https://github.com/yourusername/react-netpulse",
+  "homepage": "https://github.com/yourusername/react-connection-guard",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/react-netpulse.git"
+    "url": "https://github.com/yourusername/react-connection-guard.git"
   }
 }
 ```
@@ -489,7 +489,7 @@ Update `package.json` accordingly.
 git init
 git add .
 git commit -m "feat: initial release v1.0.0"
-git remote add origin https://github.com/yourusername/react-netpulse.git
+git remote add origin https://github.com/yourusername/react-connection-guard.git
 git push -u origin main
 ```
 
@@ -516,7 +516,7 @@ npm publish --access public
 
 ### Step 7 — Verify on npm
 
-Visit `https://www.npmjs.com/package/react-netpulse` — your package should appear within a few minutes.
+Visit `https://www.npmjs.com/package/react-connection-guard` — your package should appear within a few minutes.
 
 ### Publishing Updates
 
@@ -541,7 +541,7 @@ git push --tags     # push the version tag to GitHub
 ### Install
 
 ```bash
-npm install react-netpulse
+npm install react-connection-guard
 ```
 
 ### Next.js (Pages Router)
@@ -549,7 +549,7 @@ npm install react-netpulse
 ```tsx
 // pages/_app.tsx
 import type { AppProps } from 'next/app';
-import { NetworkBanner } from 'react-netpulse';
+import { NetworkBanner } from 'react-connection-guard';
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -565,7 +565,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 ```tsx
 // app/layout.tsx
-import { NetworkBanner } from 'react-netpulse'; // already has 'use client'
+import { NetworkBanner } from 'react-connection-guard'; // already has 'use client'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -583,7 +583,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```tsx
 'use client';
-import { useNetworkStatus } from 'react-netpulse';
+import { useNetworkStatus } from 'react-connection-guard';
 
 export function SaveButton({ onSave }: { onSave: () => Promise<void> }) {
   const { isOnline, queue, queueSize } = useNetworkStatus();
@@ -603,15 +603,15 @@ export function SaveButton({ onSave }: { onSave: () => Promise<void> }) {
 ### Testing Locally Before Publishing
 
 ```bash
-# In react-netpulse/
+# In react-connection-guard/
 npm run build
 npm link
 
 # In your project/
-npm link react-netpulse
+npm link react-connection-guard
 
 # When done:
-npm unlink react-netpulse
+npm unlink react-connection-guard
 ```
 
 ---
@@ -640,7 +640,7 @@ Each `useNetworkStatus` call creates its own independent probe schedule. If you 
 ```tsx
 // NetworkContext.tsx
 import React, { createContext, useContext } from 'react';
-import { useNetworkStatus, type NetworkStatusResult } from 'react-netpulse';
+import { useNetworkStatus, type NetworkStatusResult } from 'react-connection-guard';
 
 const NetworkContext = createContext<NetworkStatusResult | null>(null);
 
