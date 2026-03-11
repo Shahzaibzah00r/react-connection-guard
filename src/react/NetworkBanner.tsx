@@ -11,7 +11,7 @@ import { WifiOnIcon } from "./icons/WifiOnIcon";
 // A single <style> tag, inserted once regardless of how many <NetworkBanner>
 // instances are mounted. The STYLE_ID guard prevents duplication.
 
-const STYLE_ID = "react-netpulse-styles";
+const STYLE_ID = "react-connection-guard-styles";
 const CSS = `
 @keyframes rnp-in  {
   from { transform: translate(-50%, -110%); opacity: 0; }
